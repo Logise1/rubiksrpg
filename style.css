@@ -1,0 +1,513 @@
+:root {
+    --soil: #d2b48c;
+    --grass: #76c442;
+    --ocean-top: #29b6f6;
+    --ocean-deep: #0277bd;
+    --ui-frame: #333;
+    --ui-bg: #f8f8f8;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background: #000;
+}
+
+/* Common UI */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    transition: opacity 0.5s;
+    opacity: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.active-screen {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- LOGIN / OCEAN BG --- */
+.ocean-bg,
+.ocean-map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--ocean-top), var(--ocean-deep));
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Simple CSS Waves */
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100px;
+    background: url('data:image/svg+xml,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.2)"/></svg>');
+    animation: wave 10s linear infinite;
+}
+
+.wave:nth-child(2) {
+    bottom: 10px;
+    opacity: 0.5;
+    animation: wave 7s linear infinite reverse;
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.login-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.game-title {
+    font-family: 'Press Start 2P', cursive;
+    color: #ffd700;
+    text-shadow: 4px 4px 0 #b22222;
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* 3D CUBE simplified */
+.cube-float {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rot 6s infinite linear;
+    margin-bottom: 30px;
+}
+
+.face {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 4px solid black;
+    box-sizing: border-box;
+    opacity: 0.9;
+}
+
+.front {
+    transform: translateZ(30px);
+    background: green;
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(30px);
+    background: blue;
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(30px);
+    background: red;
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(30px);
+    background: orange;
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(30px);
+    background: white;
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(30px);
+    background: yellow;
+}
+
+@keyframes rot {
+    100% {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.pixel-border {
+    border: 4px dashed #333;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    border: 2px solid #333;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+}
+
+.btn-pixel {
+    background: #333;
+    color: white;
+    border: 4px solid white;
+    box-shadow: 0 0 0 4px #333;
+    padding: 15px;
+    font-family: 'Press Start 2P', cursive;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-pixel:active {
+    transform: translateY(2px);
+}
+
+.btn-pixel.sm {
+    padding: 8px;
+    font-size: 0.6rem;
+    width: auto;
+}
+
+.btn-pixel.red {
+    background: #d32f2f;
+}
+
+/* --- MAP --- */
+.archipelago {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 0;
+    gap: 80px;
+}
+
+.island {
+    width: 120px;
+    height: 120px;
+    background: var(--soil);
+    border-radius: 50% 60% 40% 50%;
+    position: relative;
+    border-bottom: 8px solid #a0825a;
+    /* Shadow/depth */
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.island:hover {
+    transform: scale(1.1);
+}
+
+.island.fight {
+    background: #e57373;
+}
+
+.island.challenge {
+    background: #fff176;
+}
+
+.island.completed::after {
+    content: '★';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 2rem;
+    color: #ffd700;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.island.locked {
+    filter: grayscale(1);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Dotted path between islands */
+.island:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 80px;
+    background: radial-gradient(circle, white 20%, transparent 40%);
+    background-size: 10px 10px;
+    top: 100%;
+    left: 50%;
+    z-index: -1;
+}
+
+/* DECORATION ON ISLANDS */
+.palm {
+    font-size: 2rem;
+    position: absolute;
+    top: -20px;
+    left: 10px;
+}
+
+.skull {
+    font-size: 2rem;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.timer-icon {
+    font-size: 2.5rem;
+}
+
+.map-ui {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    pointer-events: none;
+    /* Let clicks pass through */
+}
+
+.map-ui * {
+    pointer-events: auto;
+}
+
+.player-stats {
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid #333;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    border-radius: 8px;
+}
+
+.bar-container {
+    width: 100px;
+    height: 10px;
+    border: 2px solid #333;
+    background: #ddd;
+    margin: 5px 0;
+}
+
+.hp-fill {
+    height: 100%;
+    background: #76c442;
+    transition: width 0.3s;
+}
+
+/* --- TIMER SCREEN --- */
+.timer-container {
+    background: rgba(0, 0, 0, 0.85);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.timer-display {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 4rem;
+    margin: 2rem 0;
+    color: #fff;
+}
+
+.timer-display.ready {
+    color: #00e676;
+}
+
+.timer-display.running {
+    color: #fff;
+}
+
+.scramble-box {
+    font-family: monospace;
+    font-size: 1.5rem;
+    background: #333;
+    padding: 20px;
+    margin-bottom: 2rem;
+    border: 2px solid #fff;
+    max-width: 80%;
+    text-align: center;
+}
+
+.timer-status {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+/* --- BATTLE SCREEN (POKEMON STYLE) --- */
+.battle-scene {
+    background: #f8f8f8;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-image:
+        linear-gradient(#f8f8f8 70%, #98c8c8 70%);
+    /* Half sky half floor */
+}
+
+/* Stats Box */
+.stat-box {
+    background: #fff;
+    border: 4px solid #333;
+    padding: 10px;
+    width: 280px;
+    position: absolute;
+    border-radius: 8px 0 8px 0;
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+.opponent-stats {
+    top: 50px;
+    left: 20px;
+}
+
+.player-stats-battle {
+    bottom: 180px;
+    right: 20px;
+}
+
+.opponent-sprite {
+    position: absolute;
+    top: 100px;
+    right: 50px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.player-sprite {
+    position: absolute;
+    bottom: 0px;
+    left: 50px;
+    transform: scale(1.5);
+}
+
+.cube-enemy,
+.cube-hero {
+    font-size: 5rem;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-20px)
+    }
+
+    100% {
+        transform: translateY(0)
+    }
+}
+
+/* Menu */
+.battle-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: #333;
+    border-top: 5px solid #d32f2f;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    padding: 10px;
+    box-sizing: border-box;
+    color: white;
+}
+
+.battle-text {
+    padding: 20px;
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.5;
+    font-size: 1rem;
+    border-right: 2px solid #555;
+    display: flex;
+    align-items: center;
+}
+
+.move-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 5px;
+}
+
+.battle-btn {
+    background: #fff;
+    color: #000;
+    border: 4px solid #aaa;
+    font-family: 'Press Start 2P', cursive;
+    cursor: pointer;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.battle-btn:hover {
+    border-color: #d32f2f;
+    background: #ffebee;
+}
+
+@media (max-width: 600px) {
+    .opponent-sprite {
+        right: 20px;
+        top: 120px;
+    }
+
+    .player-sprite {
+        left: 10px;
+        bottom: 160px;
+    }
+
+    .player-stats-battle {
+        right: 10px;
+        bottom: 250px;
+    }
+
+    .battle-menu {
+        grid-template-columns: 1fr;
+        height: 180px;
+    }
+
+    .battle-text {
+        height: 60px;
+        border-right: none;
+        border-bottom: 2px solid #555;
+    }
+}

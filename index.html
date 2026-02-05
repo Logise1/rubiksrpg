@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubik's Resort RPG</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font for Retro Pokemon look or Arcade feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- --- LOGIN SCREEN --- -->
+        <section id="login-screen" class="screen active-screen">
+            <div class="ocean-bg">
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+
+            <div class="login-content">
+                <h1 class="game-title">RUBIK'S<br>RESORT RPG</h1>
+                <div class="cube-float">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+
+                <div class="card login-card">
+                    <div class="pixel-border">
+                        <input type="text" id="username" placeholder="Cuber Name" autocomplete="off">
+                        <input type="password" id="password" placeholder="Secret Code">
+                        <input type="number" id="media-stat" placeholder="Tu Media (ej. 15.5)" step="0.1">
+                        <button id="btn-start" class="btn-pixel">START ADVENTURE</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- MAP SCREEN --- -->
+        <section id="game-screen" class="screen hidden">
+            <div class="ocean-map">
+                <div class="map-ui">
+                    <div class="player-stats">
+                        <div class="avatar">👤</div>
+                        <div class="stats-text">
+                            <h3 id="player-name">Player</h3>
+                            <div class="bar-container">
+                                <div class="hp-fill" id="map-hp-bar" style="width: 100%;"></div>
+                            </div>
+                            <small>Media: <span id="player-media">0</span>s</small>
+                        </div>
+                    </div>
+                    <button id="btn-save" class="btn-pixel sm">SAVE</button>
+                </div>
+
+                <div id="islands-container" class="archipelago">
+                    <!-- Dynamic Islands generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- --- TIMER CHALLENGE SCREEN (Overlay) --- -->
+        <section id="timer-screen" class="screen overlay hidden">
+            <div class="timer-container">
+                <h2 class="shadow-text">SPEED CHALLENGE</h2>
+                <div class="timer-display" id="main-timer">0.00</div>
+                <div class="timer-status" id="timer-status">Mantén ESPACIO para iniciar...</div>
+
+                <div class="scramble-box">
+                    <p id="challenge-scramble">R U R' U' ...</p>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="btn-pixel red" onclick="closeOverlay()">CANCELAR</button>
+                    <!-- Buttons visible primarily for mobile, desktop uses Spacebar -->
+                </div>
+            </div>
+        </section>
+
+        <!-- --- POKEMON COMBAT SCREEN (Overlay) --- -->
+        <section id="combat-screen" class="screen overlay hidden">
+            <div class="battle-scene">
+                <!-- Opponent -->
+                <div class="opponent-area">
+                    <div class="stat-box opponent-stats">
+                        <h3 id="enemy-name">Wild Scramble</h3>
+                        <div class="hp-bar-wrapper">
+                            <div class="hp-fill" id="enemy-hp" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="sprite opponent-sprite">
+                        <div class="cube-enemy">?</div>
+                        <div class="shadow"></div>
+                    </div>
+                </div>
+
+                <!-- Player -->
+                <div class="player-area">
+                    <div class="sprite player-sprite">
+                        <div class="cube-hero">😎</div>
+                        <div class="shadow"></div>
+                    </div>
+                    <div class="stat-box player-stats-battle">
+                        <h3 id="battle-player-name">Player</h3>
+                        <div class="hp-bar-wrapper">
+                            <div class="hp-fill" id="battle-player-hp" style="width: 100%;"></div>
+                        </div>
+                        <div class="xp-bar"></div>
+                        <div class="hp-text"><span id="battle-hp-text">100</span>/100</div>
+                    </div>
+                </div>
+
+                <!-- Dialog / Menu -->
+                <div class="battle-menu">
+                    <div id="battle-text" class="battle-text">
+                        ¡Un Scramble salvaje apareció!
+                    </div>
+                    <div id="battle-actions" class="move-grid hidden">
+                        <button class="battle-btn" data-move="solve">RESOLVER</button>
+                        <button class="battle-btn" data-move="tps">DPS BURST</button>
+                        <button class="battle-btn" data-move="lookahead">LOOKAHEAD</button>
+                        <button class="battle-btn" data-move="item">ITEM</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
